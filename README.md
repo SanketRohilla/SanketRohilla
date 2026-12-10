@@ -21,9 +21,9 @@ I build across the full stack—from **cross-platform desktop/mobile apps, 3D we
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h4><a href="https://github.com/SanketRohilla/gods-eye-view">God's Eye View</a> &amp; <a href="https://github.com/SanketRohilla/SysPulse">SysPulse</a></h4>
-      <p>Interactive 3D spatial intelligence globe powered by live open-source feeds, alongside native system telemetry and automation tools (<a href="https://github.com/SanketRohilla/ShriaDiscordBot">ShriaBot</a>).</p>
-      <p><code>JavaScript</code> <code>3D Web</code> <code>Objective-C</code> <code>Python</code></p>
+      <h4><a href="https://github.com/SanketRohilla/DroidForge">DroidForge</a> &amp; <a href="https://github.com/SanketRohilla/gods-eye-view">God's Eye View</a></h4>
+      <p>Cross-platform Rust desktop flasher &amp; bootloop rescue studio (Windows/Linux/macOS), interactive 3D spatial globe, <a href="https://github.com/SanketRohilla/SysPulse">SysPulse</a>, and <a href="https://github.com/SanketRohilla/ShriaDiscordBot">ShriaBot</a>.</p>
+      <p><code>Rust</code> <code>egui</code> <code>JavaScript</code> <code>Objective-C</code> <code>Python</code></p>
     </td>
     <td width="50%" valign="top">
       <h4><a href="https://github.com/SanketRohilla/victory-7900xtx">Victory — RX 7900 XTX Tuning</a></h4>
