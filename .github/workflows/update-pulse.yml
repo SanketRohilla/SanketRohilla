@@ -1,4 +1,4 @@
-name: Update Pipeline Pulse
+name: Update Activity Pulse
 
 on:
   schedule:
@@ -8,7 +8,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - "assets/pipeline-pulse.svg"
+      - "assets/pulse.svg"
 
 permissions:
   contents: write
@@ -25,19 +25,19 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Generate pipeline-pulse.svg
+      - name: Generate pulse.svg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/generate-pipeline-pulse.mjs
+        run: node scripts/generate-pulse.mjs
 
       - name: Commit updated SVG if changed
         run: |
-          if git diff --quiet assets/pipeline-pulse.svg; then
+          if git diff --quiet assets/pulse.svg; then
             echo "No telemetry changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/pipeline-pulse.svg
-          git commit -m "chore: refresh pipeline-pulse.svg"
+          git add assets/pulse.svg
+          git commit -m "chore: refresh pulse.svg"
           git push
