@@ -99,9 +99,10 @@ async function main() {
   const weeks = cal.weeks.slice(-52);
 
   const reposAll = await ghREST(`/users/${OWNER}/repos?per_page=100`);
+  const origRepos = reposAll.filter((r) => !r.fork);
   let totalStars = 0;
   const langCounts = new Map();
-  for (const r of reposAll) {
+  for (const r of origRepos) {
     totalStars += r.stargazers_count || 0;
     if (r.language) {
       langCounts.set(r.language, (langCounts.get(r.language) || 0) + 1);
@@ -260,8 +261,8 @@ async function main() {
       <text x="16" y="45" class="sans" font-size="20" font-weight="700" fill="#ffffff">${totalContribs}</text>
 
       <rect x="205" y="0" width="192" height="56" rx="13" fill="#ffffff" fill-opacity="0.06" stroke="url(#miniRim)" />
-      <text x="221" y="21" class="mono" font-size="10" fill="#cbd5e1">PUBLIC REPOS</text>
-      <text x="221" y="45" class="sans" font-size="20" font-weight="700" fill="#ffffff">${reposAll.length}</text>
+      <text x="221" y="21" class="mono" font-size="10" fill="#cbd5e1">ORIGINAL REPOS</text>
+      <text x="221" y="45" class="sans" font-size="20" font-weight="700" fill="#ffffff">${origRepos.length}</text>
 
       <rect x="410" y="0" width="192" height="56" rx="13" fill="#ffffff" fill-opacity="0.06" stroke="url(#miniRim)" />
       <text x="426" y="21" class="mono" font-size="10" fill="#cbd5e1">ACTIVE DAYS</text>
@@ -293,7 +294,7 @@ async function main() {
   const outPath = path.resolve(process.cwd(), "assets", "pulse.svg");
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, svg, "utf8");
-  console.log(`Generated ${outPath} (contribs=${totalContribs}, repos=${reposAll.length}, stars=${totalStars}, activeDays=${activeDays})`);
+  console.log(`Generated ${outPath} (contribs=${totalContribs}, origRepos=${origRepos.length}, stars=${totalStars}, activeDays=${activeDays})`);
 }
 
 main().catch((err) => {

@@ -1,57 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 78" width="880" height="78" role="img" aria-label="Liquid Glass Stack Dock">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 86" width="880" height="86" role="img" aria-label="Liquid Glass Stack Dock">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#070914" />
-      <stop offset="50%" stop-color="#0b1120" />
-      <stop offset="100%" stop-color="#070a15" />
+      <stop offset="0%" stop-color="#050711" />
+      <stop offset="50%" stop-color="#0a1022" />
+      <stop offset="100%" stop-color="#060914" />
     </linearGradient>
     <radialGradient id="dockGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.5" />
-      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.35" />
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.58" />
+      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.38" />
       <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
     </radialGradient>
-    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22" /></filter>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="24" /></filter>
     <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
-      <stop offset="50%" stop-color="#67e8f9" stop-opacity="0.18" />
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.5" />
+      <stop offset="50%" stop-color="#67e8f9" stop-opacity="0.2" />
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0.28" />
     </linearGradient>
-    <clipPath id="clip"><rect x="2" y="2" width="876" height="74" rx="20" /></clipPath>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="clip"><rect x="2" y="2" width="876" height="82" rx="22" /></clipPath>
     <style>
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 600; }
     </style>
   </defs>
   <g clip-path="url(#clip)">
-    <rect x="2" y="2" width="876" height="74" rx="20" fill="url(#bg)" />
-    <ellipse cx="440" cy="40" rx="340" ry="38" fill="url(#dockGlow)" filter="url(#blur)" />
-    <rect x="12" y="10" width="856" height="58" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="url(#rim)" stroke-width="1.1" />
-    <g transform="translate(28, 23)">
-      <rect x="0" y="0" width="66" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="33" y="20" text-anchor="middle" class="mono" fill="#f97316">Rust</text>
+    <rect x="2" y="2" width="876" height="82" rx="22" fill="url(#bg)" />
+    <ellipse cx="440" cy="44" rx="340" ry="38" fill="url(#dockGlow)" filter="url(#blur)">
+      <animate attributeName="cx" dur="11s" repeatCount="indefinite" values="360;520;360" />
+    </ellipse>
+    <rect x="14" y="12" width="852" height="62" rx="18" fill="#090e1d" fill-opacity="0.54" />
+    <path d="M 14 12 H 866 V 42 Q 440 56 14 40 Z" fill="url(#sheen)" />
+    <rect x="14" y="12" width="852" height="62" rx="18" fill="none" stroke="url(#rim)" stroke-width="1.2" />
+    <g transform="translate(30, 27)">
+      <rect x="0" y="0" width="66" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22" />
+      <text x="33" y="20" text-anchor="middle" class="mono" fill="#fdba74">Rust</text>
 
-      <rect x="76" y="0" width="94" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="123" y="20" text-anchor="middle" class="mono" fill="#60a5fa">TypeScript</text>
+      <rect x="76" y="0" width="94" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22" />
+      <text x="123" y="20" text-anchor="middle" class="mono" fill="#93c5fd">TypeScript</text>
 
-      <rect x="180" y="0" width="74" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="217" y="20" text-anchor="middle" class="mono" fill="#c084fc">Kotlin</text>
+      <rect x="180" y="0" width="74" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22" />
+      <text x="217" y="20" text-anchor="middle" class="mono" fill="#d8b4fe">Kotlin</text>
 
-      <rect x="264" y="0" width="76" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="302" y="20" text-anchor="middle" class="mono" fill="#38bdf8">Python</text>
+      <rect x="264" y="0" width="76" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22" />
+      <text x="302" y="20" text-anchor="middle" class="mono" fill="#7dd3fc">Python</text>
 
-      <rect x="350" y="0" width="82" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="391" y="20" text-anchor="middle" class="mono" fill="#f472b6">C / C++</text>
+      <rect x="350" y="0" width="80" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22" />
+      <text x="390" y="20" text-anchor="middle" class="mono" fill="#f9a8d4">C / C++</text>
 
-      <rect x="442" y="0" width="76" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="480" y="20" text-anchor="middle" class="mono" fill="#67e8f9">Obj-C</text>
+      <rect x="440" y="0" width="76" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22" />
+      <text x="478" y="20" text-anchor="middle" class="mono" fill="#67e8f9">Obj-C</text>
 
-      <rect x="528" y="0" width="90" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="573" y="20" text-anchor="middle" class="mono" fill="#fbbf24">ASL / ACPI</text>
+      <rect x="526" y="0" width="92" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22" />
+      <text x="572" y="20" text-anchor="middle" class="mono" fill="#fcd34d">ASL / ACPI</text>
 
-      <rect x="628" y="0" width="92" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="674" y="20" text-anchor="middle" class="mono" fill="#34d399">ARM64 NEON</text>
+      <rect x="628" y="0" width="94" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22" />
+      <text x="675" y="20" text-anchor="middle" class="mono" fill="#6ee7b7">ARM64 NEON</text>
 
-      <rect x="730" y="0" width="94" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="777" y="20" text-anchor="middle" class="mono" fill="#e2e8f0">LLVM LTO</text>
+      <rect x="732" y="0" width="88" height="32" rx="11" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.22" />
+      <text x="776" y="20" text-anchor="middle" class="mono" fill="#e2e8f0">LLVM LTO</text>
     </g>
   </g>
 </svg>

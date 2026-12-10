@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 68" width="880" height="68" role="img" aria-label="Sanket Rohilla — Profile Footer">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050711" />
+      <stop offset="50%" stop-color="#090f20" />
+      <stop offset="100%" stop-color="#050711" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+    </radialGradient>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="20" /></filter>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+      <stop offset="50%" stop-color="#67e8f9" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.24" />
+    </linearGradient>
+    <clipPath id="clip"><rect x="2" y="2" width="876" height="64" rx="20" /></clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect x="2" y="2" width="876" height="64" rx="20" fill="url(#bg)" />
+    <ellipse cx="440" cy="34" rx="300" ry="30" fill="url(#glow)" filter="url(#blur)" />
+    <rect x="14" y="10" width="852" height="48" rx="16" fill="#090e1d" fill-opacity="0.54" stroke="url(#rim)" stroke-width="1.1" />
+    <circle cx="38" cy="34" r="3.5" fill="#34d399" />
+    <text x="50" y="38" class="sans" font-size="12.5" font-weight="600" fill="#f1f5f9">Original tools, kernels &amp; firmware — zero bloat.</text>
+    <text x="844" y="38" text-anchor="end" class="mono" font-size="11" fill="#94a3b8">github.com/SanketRohilla</text>
+  </g>
+</svg>

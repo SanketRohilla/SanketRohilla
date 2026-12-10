@@ -3,20 +3,20 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/SanketRohilla?tab=repositories">Repositories</a> ·
+  <a href="https://github.com/SanketRohilla?tab=repositories&type=source">Original Repositories</a> ·
   <a href="https://github.com/SanketRohilla/DroidForge">DroidForge</a> ·
-  <a href="https://github.com/SanketRohilla/gods-eye-view">God's Eye View</a> ·
-  <a href="https://github.com/SanketRohilla/victory-7900xtx">Victory RDNA3</a> ·
-  <a href="https://github.com/SanketRohilla/android_kernel_xiaomi_sm6225_6.18">Linux 6.18 GKI</a>
+  <a href="https://github.com/SanketRohilla/SysPulse">SysPulse</a> ·
+  <a href="https://github.com/SanketRohilla/android_kernel_xiaomi_sm6225_6.18">Linux 6.18 GKI</a> ·
+  <a href="https://github.com/SanketRohilla/orangefox_device_xiaomi_tapas_618">OrangeFox 14.1</a> ·
+  <a href="https://github.com/SanketRohilla/ThinkPad-X1C6-Hackintosh">OpenCore EFI</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/SanketRohilla/DroidForge"><img src="./assets/card-apps.svg" width="49%" alt="DroidForge &amp; Cross-Platform Apps" /></a>
-  <a href="https://github.com/SanketRohilla/victory-7900xtx"><img src="./assets/card-graphics.svg" width="49%" alt="Victory RDNA3 &amp; NEON Graphics" /></a>
+  <a href="https://github.com/SanketRohilla/DroidForge"><img src="./assets/card-droidforge.svg" width="49%" alt="DroidForge — Cross-Platform Android Flasher &amp; Rescue" /></a>&nbsp;<a href="https://github.com/SanketRohilla/SysPulse"><img src="./assets/card-apps.svg" width="49%" alt="SysPulse &amp; ShriaDiscordBot" /></a>
 </p>
+
 <p align="center">
-  <a href="https://github.com/SanketRohilla/android_kernel_xiaomi_sm6225_6.18"><img src="./assets/card-kernel.svg" width="49%" alt="Linux 6.18.67 GKI &amp; OrangeFox 14.1" /></a>
-  <a href="https://github.com/SanketRohilla/hakios-xnu-kernel"><img src="./assets/card-firmware.svg" width="49%" alt="HakiOS XNU, Project Mu UEFI &amp; OpenCore" /></a>
+  <a href="https://github.com/SanketRohilla/android_kernel_xiaomi_sm6225_6.18"><img src="./assets/card-kernel.svg" width="49%" alt="Linux 6.18.67 GKI &amp; OrangeFox 14.1" /></a>&nbsp;<a href="https://github.com/SanketRohilla/ThinkPad-X1C6-Hackintosh"><img src="./assets/card-firmware.svg" width="49%" alt="OpenCore EFI &amp; HakiOS" /></a>
 </p>
 
 <p align="center">
@@ -25,4 +25,8 @@
 
 <p align="center">
   <img src="./assets/pulse.svg" width="100%" alt="Sanket Rohilla — Live GitHub Activity Pulse" />
+</p>
+
+<p align="center">
+  <img src="./assets/footer.svg" width="100%" alt="Sanket Rohilla Footer" />
 </p>
