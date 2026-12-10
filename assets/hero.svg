@@ -1,126 +1,195 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" width="880" height="220" role="img" aria-label="Sanket Rohilla — Software, Mobile, Desktop & Systems Builder">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 248" width="880" height="248" role="img" aria-label="Sanket Rohilla — Liquid Glass Hero">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#09090b" />
-      <stop offset="55%" stop-color="#0d1117" />
-      <stop offset="100%" stop-color="#090b10" />
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050711" />
+      <stop offset="50%" stop-color="#080d1e" />
+      <stop offset="100%" stop-color="#060914" />
     </linearGradient>
-    <radialGradient id="glowLeft" cx="18%" cy="22%" r="55%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.20" />
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+
+    <radialGradient id="orbIndigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.9" />
+      <stop offset="60%" stop-color="#4f46e5" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="glowRight" cx="85%" cy="78%" r="55%">
-      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+    <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.88" />
+      <stop offset="60%" stop-color="#0284c7" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+    <radialGradient id="orbEmerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.78" />
+      <stop offset="60%" stop-color="#059669" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orbRose" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#9333ea" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="liquidBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="34" />
+    </filter>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b" />
+      <feMerge>
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Specular liquid glass rim & sheen -->
+    <linearGradient id="glassRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58" />
+      <stop offset="28%" stop-color="#a5f3fc" stop-opacity="0.26" />
+      <stop offset="70%" stop-color="#818cf8" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.32" />
+    </linearGradient>
+    <linearGradient id="miniRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="glassSheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16" />
+      <stop offset="42%" stop-color="#ffffff" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="sweepLight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.13" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="65%" stop-color="#e2e8f0" />
-      <stop offset="100%" stop-color="#94a3b8" />
+      <stop offset="65%" stop-color="#e0f2fe" />
+      <stop offset="100%" stop-color="#a5b4fc" />
     </linearGradient>
-    <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0" />
-      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.9" />
-      <stop offset="75%" stop-color="#34d399" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#34d399" stop-opacity="0" />
-    </linearGradient>
-    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="0.85" fill="#27272a" />
-    </pattern>
-    <clipPath id="clip">
-      <rect x="1.5" y="1.5" width="877" height="217" rx="18" ry="18" />
+
+    <clipPath id="outerClip">
+      <rect x="2" y="2" width="876" height="244" rx="24" />
     </clipPath>
+    <clipPath id="glassClip">
+      <rect x="18" y="16" width="844" height="216" rx="20" />
+    </clipPath>
+
     <style>
-      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-      @keyframes pulse {
+      @keyframes sheenPass {
+        0% { transform: translateX(-340px) skewX(-20deg); }
+        55%, 100% { transform: translateX(1020px) skewX(-20deg); }
+      }
+      @keyframes pulseDot {
         0%, 100% { opacity: 1; }
-        50% { opacity: 0.35; }
+        50% { opacity: 0.4; }
       }
-      @keyframes slideBeam {
-        0% { transform: translateX(-260px); opacity: 0; }
-        20% { opacity: 0.9; }
-        80% { opacity: 0.9; }
-        100% { transform: translateX(900px); opacity: 0; }
-      }
-      @keyframes floatBar1 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2px); } }
-      @keyframes floatBar2 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(2px); } }
-      .dotPulse { animation: pulse 2.2s ease-in-out infinite; }
-      .beamRun { animation: slideBeam 6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-      .cardA { animation: floatBar1 5s ease-in-out infinite; }
-      .cardB { animation: floatBar2 5.5s ease-in-out infinite; }
+      .sheen { animation: sheenPass 7.5s ease-in-out infinite; }
+      .dot { animation: pulseDot 2.2s ease-in-out infinite; }
     </style>
   </defs>
 
-  <g clip-path="url(#clip)">
-    <rect x="1.5" y="1.5" width="877" height="217" rx="18" fill="url(#bg)" />
-    <rect x="1.5" y="1.5" width="877" height="217" fill="url(#dots)" opacity="0.7" />
-    <rect x="1.5" y="1.5" width="877" height="217" fill="url(#glowLeft)" />
-    <rect x="1.5" y="1.5" width="877" height="217" fill="url(#glowRight)" />
+  <g clip-path="url(#outerClip)">
+    <!-- Deep obsidian base -->
+    <rect x="2" y="2" width="876" height="244" rx="24" fill="url(#canvasBg)" />
 
-    <!-- Subtle top light beam -->
-    <rect class="beamRun" x="0" y="1.5" width="240" height="2" fill="url(#beam)" />
+    <!-- Animated morphing liquid blobs behind frosted glass -->
+    <g filter="url(#liquidBlur)">
+      <path fill="url(#orbIndigo)">
+        <animate attributeName="d" dur="11s" repeatCount="indefinite" values="
+          M 80 60 C 180 10, 290 40, 270 130 C 250 220, 110 210, 60 150 C 10 90, 20 90, 80 60 Z;
+          M 130 30 C 240 20, 320 90, 250 175 C 180 250, 70 190, 50 115 C 30 40, 60 40, 130 30 Z;
+          M 80 60 C 180 10, 290 40, 270 130 C 250 220, 110 210, 60 150 C 10 90, 20 90, 80 60 Z" />
+      </path>
 
-    <!-- Status Badge -->
-    <g transform="translate(44, 34)">
-      <rect x="0" y="0" width="236" height="24" rx="12" fill="#18181b" stroke="#27272a" />
-      <circle class="dotPulse" cx="14" cy="12" r="3.5" fill="#10b981" />
-      <text x="25" y="15.5" class="mono" font-size="10.5" fill="#d4d4d8">Building cross-platform &amp; systems</text>
+      <path fill="url(#orbCyan)">
+        <animate attributeName="d" dur="13s" repeatCount="indefinite" values="
+          M 540 35 C 670 5, 790 55, 770 145 C 750 235, 590 225, 515 155 C 440 85, 450 60, 540 35 Z;
+          M 490 55 C 610 15, 740 80, 715 170 C 690 245, 520 215, 470 135 C 420 65, 430 75, 490 55 Z;
+          M 540 35 C 670 5, 790 55, 770 145 C 750 235, 590 225, 515 155 C 440 85, 450 60, 540 35 Z" />
+      </path>
+
+      <path fill="url(#orbEmerald)">
+        <animate attributeName="d" dur="10s" repeatCount="indefinite" values="
+          M 690 120 C 780 90, 865 135, 845 205 C 825 265, 695 250, 650 195 C 605 140, 630 140, 690 120 Z;
+          M 640 105 C 750 75, 855 155, 815 220 C 775 265, 650 235, 615 175 C 580 115, 585 120, 640 105 Z;
+          M 690 120 C 780 90, 865 135, 845 205 C 825 265, 695 250, 650 195 C 605 140, 630 140, 690 120 Z" />
+      </path>
+
+      <path fill="url(#orbRose)">
+        <animate attributeName="d" dur="12s" repeatCount="indefinite" values="
+          M 310 140 C 390 105, 460 150, 430 210 C 400 255, 290 240, 270 190 C 250 140, 260 160, 310 140 Z;
+          M 360 115 C 450 90, 505 155, 465 215 C 425 255, 325 225, 305 175 C 285 125, 300 130, 360 115 Z;
+          M 310 140 C 390 105, 460 150, 430 210 C 400 255, 290 240, 270 190 C 250 140, 260 160, 310 140 Z" />
+      </path>
     </g>
 
-    <!-- Main Hero Typography -->
-    <text x="44" y="106" class="sans" font-size="40" font-weight="800" letter-spacing="-1.1" fill="url(#nameGrad)">Sanket Rohilla</text>
-    <text x="44" y="136" class="sans" font-size="15.5" font-weight="400" fill="#a1a1aa">Engineer building Android apps, desktop tools, 3D web experiences &amp; OS internals.</text>
+    <!-- Main Frosted Liquid Glass Card -->
+    <g clip-path="url(#glassClip)">
+      <rect x="18" y="16" width="844" height="216" rx="20" fill="#090d1a" fill-opacity="0.52" />
+      <!-- Curved top refraction sheen -->
+      <path d="M 18 16 H 862 V 92 Q 440 132 18 82 Z" fill="url(#glassSheen)" />
+      <!-- Animated specular glass sweep -->
+      <rect class="sheen" x="0" y="16" width="160" height="216" fill="url(#sweepLight)" />
 
-    <!-- Clean Platform Pills -->
-    <g transform="translate(44, 162)">
-      <rect x="0" y="0" width="76" height="26" rx="8" fill="#111827" stroke="#1f2937" />
-      <text x="38" y="17" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#e5e7eb">Android</text>
+      <!-- Live Liquid Status Glass Pill -->
+      <g transform="translate(46, 38)">
+        <rect x="0" y="0" width="256" height="26" rx="13" fill="#ffffff" fill-opacity="0.08" stroke="url(#miniRim)" stroke-width="1" />
+        <circle class="dot" cx="15" cy="13" r="3.8" fill="#34d399" filter="url(#softGlow)" />
+        <text x="27" y="16.5" class="mono" font-size="10.8" fill="#e2e8f0">Cross-Platform · Apps · Systems</text>
+      </g>
 
-      <rect x="86" y="0" width="82" height="26" rx="8" fill="#111827" stroke="#1f2937" />
-      <text x="127" y="17" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#e5e7eb">Windows</text>
+      <!-- Hero Typography -->
+      <text x="46" y="114" class="sans" font-size="42" font-weight="800" letter-spacing="-1.2" fill="url(#titleGrad)">Sanket Rohilla</text>
+      <text x="46" y="143" class="sans" font-size="15.5" font-weight="400" fill="#cbd5e1" fill-opacity="0.92">Designing fast desktop &amp; mobile tools, 3D web, GPU tuning &amp; OS kernels.</text>
 
-      <rect x="178" y="0" width="66" height="26" rx="8" fill="#111827" stroke="#1f2937" />
-      <text x="211" y="17" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#e5e7eb">Linux</text>
+      <!-- Frosted OS / Platform Glass Capsules -->
+      <g transform="translate(46, 172)">
+        <rect x="0" y="0" width="76" height="28" rx="10" fill="#ffffff" fill-opacity="0.08" stroke="url(#miniRim)" />
+        <text x="38" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#f8fafc">Android</text>
 
-      <rect x="254" y="0" width="68" height="26" rx="8" fill="#111827" stroke="#1f2937" />
-      <text x="288" y="17" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#e5e7eb">macOS</text>
+        <rect x="85" y="0" width="80" height="28" rx="10" fill="#ffffff" fill-opacity="0.08" stroke="url(#miniRim)" />
+        <text x="125" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#f8fafc">Windows</text>
 
-      <rect x="332" y="0" width="96" height="26" rx="8" fill="#111827" stroke="#312e81" />
-      <text x="380" y="17" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#a5b4fc">GPU · Kernel</text>
+        <rect x="174" y="0" width="66" height="28" rx="10" fill="#ffffff" fill-opacity="0.08" stroke="url(#miniRim)" />
+        <text x="207" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#f8fafc">Linux</text>
+
+        <rect x="249" y="0" width="68" height="28" rx="10" fill="#ffffff" fill-opacity="0.08" stroke="url(#miniRim)" />
+        <text x="283" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#f8fafc">macOS</text>
+
+        <rect x="326" y="0" width="102" height="28" rx="10" fill="#22d3ee" fill-opacity="0.14" stroke="#67e8f9" stroke-opacity="0.45" />
+        <text x="377" y="18" text-anchor="middle" class="mono" font-size="11" font-weight="600" fill="#a5f3fc">GPU · Kernel</text>
+      </g>
+
+      <!-- Right-side Floating Liquid Glass Mini-Tiles -->
+      <g transform="translate(592, 36)">
+        <rect x="0" y="0" width="118" height="74" rx="15" fill="#ffffff" fill-opacity="0.07" stroke="url(#miniRim)" stroke-width="1.1" />
+        <path d="M 0 15 Q 59 30 118 15 V 0 H 0 Z" fill="#ffffff" fill-opacity="0.06" />
+        <circle cx="18" cy="21" r="4" fill="#818cf8" filter="url(#softGlow)" />
+        <text x="18" y="44" class="sans" font-size="12.5" font-weight="700" fill="#ffffff">Apps &amp; CLI</text>
+        <text x="18" y="60" class="mono" font-size="10" fill="#cbd5e1">Rust · Kotlin</text>
+
+        <rect x="128" y="0" width="118" height="74" rx="15" fill="#ffffff" fill-opacity="0.07" stroke="url(#miniRim)" stroke-width="1.1" />
+        <path d="M 128 15 Q 187 30 246 15 V 0 H 128 Z" fill="#ffffff" fill-opacity="0.06" />
+        <circle cx="146" cy="21" r="4" fill="#22d3ee" filter="url(#softGlow)" />
+        <text x="146" y="44" class="sans" font-size="12.5" font-weight="700" fill="#ffffff">3D &amp; GPU</text>
+        <text x="146" y="60" class="mono" font-size="10" fill="#cbd5e1">WebGL · RDNA3</text>
+
+        <rect x="0" y="84" width="118" height="74" rx="15" fill="#ffffff" fill-opacity="0.07" stroke="url(#miniRim)" stroke-width="1.1" />
+        <path d="M 0 99 Q 59 114 118 99 V 84 H 0 Z" fill="#ffffff" fill-opacity="0.06" />
+        <circle cx="18" cy="105" r="4" fill="#34d399" filter="url(#softGlow)" />
+        <text x="18" y="128" class="sans" font-size="12.5" font-weight="700" fill="#ffffff">OS Kernels</text>
+        <text x="18" y="144" class="mono" font-size="10" fill="#cbd5e1">Linux · XNU</text>
+
+        <rect x="128" y="84" width="118" height="74" rx="15" fill="#ffffff" fill-opacity="0.07" stroke="url(#miniRim)" stroke-width="1.1" />
+        <path d="M 128 99 Q 187 114 246 99 V 84 H 128 Z" fill="#ffffff" fill-opacity="0.06" />
+        <circle cx="146" cy="105" r="4" fill="#f59e0b" filter="url(#softGlow)" />
+        <text x="146" y="128" class="sans" font-size="12.5" font-weight="700" fill="#ffffff">Boot &amp; ACPI</text>
+        <text x="146" y="144" class="mono" font-size="10" fill="#cbd5e1">UEFI · OpenCore</text>
+      </g>
     </g>
 
-    <!-- Right-side Bento Domain Mini-Cards -->
-    <g transform="translate(604, 34)">
-      <g class="cardA">
-        <rect x="0" y="0" width="112" height="68" rx="12" fill="#12141c" fill-opacity="0.9" stroke="#27272a" />
-        <circle cx="18" cy="20" r="4" fill="#818cf8" />
-        <text x="18" y="40" class="sans" font-size="12" font-weight="700" fill="#f4f4f5">Apps &amp; CLI</text>
-        <text x="18" y="55" class="mono" font-size="10" fill="#71717a">Rust · Kotlin</text>
-      </g>
-
-      <g class="cardB">
-        <rect x="122" y="0" width="112" height="68" rx="12" fill="#12141c" fill-opacity="0.9" stroke="#27272a" />
-        <circle cx="140" cy="20" r="4" fill="#22d3ee" />
-        <text x="140" y="40" class="sans" font-size="12" font-weight="700" fill="#f4f4f5">3D &amp; Graphics</text>
-        <text x="140" y="55" class="mono" font-size="10" fill="#71717a">JS · RDNA3 · NEON</text>
-      </g>
-
-      <g class="cardB">
-        <rect x="0" y="80" width="112" height="68" rx="12" fill="#12141c" fill-opacity="0.9" stroke="#27272a" />
-        <circle cx="18" cy="100" r="4" fill="#34d399" />
-        <text x="18" y="120" class="sans" font-size="12" font-weight="700" fill="#f4f4f5">OS &amp; Kernels</text>
-        <text x="18" y="135" class="mono" font-size="10" fill="#71717a">Linux · XNU</text>
-      </g>
-
-      <g class="cardA">
-        <rect x="122" y="80" width="112" height="68" rx="12" fill="#12141c" fill-opacity="0.9" stroke="#27272a" />
-        <circle cx="140" cy="100" r="4" fill="#f59e0b" />
-        <text x="140" y="120" class="sans" font-size="12" font-weight="700" fill="#f4f4f5">Boot &amp; ACPI</text>
-        <text x="140" y="135" class="mono" font-size="10" fill="#71717a">UEFI · OpenCore</text>
-      </g>
-    </g>
+    <!-- Specular Glass Rim -->
+    <rect x="18" y="16" width="844" height="216" rx="20" fill="none" stroke="url(#glassRim)" stroke-width="1.4" />
   </g>
-
-  <rect x="1.5" y="1.5" width="877" height="217" rx="18" fill="none" stroke="#27272a" stroke-width="1.2" />
+  <rect x="2" y="2" width="876" height="244" rx="24" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" />
 </svg>

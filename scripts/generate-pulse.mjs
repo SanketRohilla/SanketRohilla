@@ -63,16 +63,16 @@ function smoothPath(points) {
 }
 
 const LANG_COLORS = {
-  C: "#64748b",
-  "C++": "#ec4899",
-  ASL: "#f59e0b",
-  Python: "#3b82f6",
-  JavaScript: "#eab308",
-  TypeScript: "#6366f1",
-  "Objective-C": "#38bdf8",
-  Rust: "#f97316",
-  Kotlin: "#a855f7",
-  Shell: "#10b981",
+  C: "#94a3b8",
+  "C++": "#f472b6",
+  ASL: "#fbbf24",
+  Python: "#38bdf8",
+  JavaScript: "#facc15",
+  TypeScript: "#818cf8",
+  "Objective-C": "#22d3ee",
+  Rust: "#fb923c",
+  Kotlin: "#c084fc",
+  Shell: "#34d399",
 };
 
 async function main() {
@@ -80,7 +80,6 @@ async function main() {
     query($login: String!) {
       user(login: $login) {
         contributionsCollection {
-          totalCommitContributions
           contributionCalendar {
             totalContributions
             weeks {
@@ -120,8 +119,8 @@ async function main() {
 
   const waveLeft = 36;
   const waveRight = 844;
-  const waveTop = 104;
-  const waveBottom = 166;
+  const waveTop = 108;
+  const waveBottom = 170;
   const stepX = weeks.length > 1 ? (waveRight - waveLeft) / (weeks.length - 1) : 15;
 
   const points = weeklyTotals.map((val, idx) => {
@@ -138,12 +137,12 @@ async function main() {
   const maxDay = Math.max(1, ...allDays.map((d) => d.contributionCount));
 
   function cellFill(count) {
-    if (count === 0) return "#18181b";
+    if (count === 0) return { color: "#ffffff", op: "0.06" };
     const ratio = count / maxDay;
-    if (ratio < 0.25) return "#1e1b4b";
-    if (ratio < 0.5) return "#3730a3";
-    if (ratio < 0.75) return "#6366f1";
-    return "#22d3ee";
+    if (ratio < 0.25) return { color: "#6366f1", op: "0.45" };
+    if (ratio < 0.5) return { color: "#38bdf8", op: "0.65" };
+    if (ratio < 0.75) return { color: "#22d3ee", op: "0.85" };
+    return { color: "#34d399", op: "0.95" };
   }
 
   let heatmapRects = "";
@@ -152,12 +151,12 @@ async function main() {
   weeks.forEach((w, wi) => {
     w.contributionDays.forEach((d, di) => {
       const cx = (36 + wi * (cellSize + cellGap)).toFixed(1);
-      const cy = (182 + di * (cellSize + cellGap)).toFixed(1);
-      heatmapRects += `<rect x="${cx}" y="${cy}" width="${cellSize}" height="${cellSize}" rx="3" fill="${cellFill(d.contributionCount)}" />\n`;
+      const cy = (186 + di * (cellSize + cellGap)).toFixed(1);
+      const { color, op } = cellFill(d.contributionCount);
+      heatmapRects += `<rect x="${cx}" y="${cy}" width="${cellSize}" height="${cellSize}" rx="3.2" fill="${color}" fill-opacity="${op}" />\n`;
     });
   });
 
-  // Stacked language bar (x=36..844, y=295, h=5) + legend at y=316
   let langBar = "";
   let bx = 36;
   const gapTotal = Math.max(0, (topLangs.length - 1) * 3);
@@ -165,7 +164,7 @@ async function main() {
   topLangs.forEach(([lang, count], idx) => {
     const w = idx === topLangs.length - 1 ? Math.max(6, 844 - bx) : Math.max(6, Math.round((count / langTotal) * availW));
     const col = LANG_COLORS[lang] || "#38bdf8";
-    langBar += `<rect x="${bx}" y="295" width="${w}" height="5" rx="2.5" fill="${col}" />`;
+    langBar += `<rect x="${bx}" y="299" width="${w}" height="5" rx="2.5" fill="${col}" fill-opacity="0.9" />`;
     bx += w + 3;
   });
 
@@ -175,8 +174,8 @@ async function main() {
     const pct = Math.round((count / langTotal) * 100);
     const col = LANG_COLORS[lang] || "#38bdf8";
     const label = `${escapeXml(lang)} ${pct}%`;
-    langLegend += `<circle cx="${lx + 4}" cy="316" r="3.5" fill="${col}" />`;
-    langLegend += `<text x="${lx + 12}" y="319.5" class="mono" fill="#a1a1aa" font-size="10.5">${label}</text>`;
+    langLegend += `<circle cx="${lx + 4}" cy="321" r="3.5" fill="${col}" />`;
+    langLegend += `<text x="${lx + 12}" y="324.5" class="mono" fill="#cbd5e1" font-size="10.5">${label}</text>`;
     lx += 18 + label.length * 6.8 + 14;
   }
 
@@ -184,65 +183,110 @@ async function main() {
   const totalContribs = cal.totalContributions;
   const activeDays = allDays.filter((d) => d.contributionCount > 0).length;
 
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" width="880" height="340" role="img" aria-label="Activity Pulse — ${escapeXml(OWNER)}">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 348" width="880" height="348" role="img" aria-label="Activity Pulse — ${escapeXml(OWNER)}">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#09090b" />
-      <stop offset="100%" stop-color="#0d1117" />
+      <stop offset="0%" stop-color="#050711" />
+      <stop offset="100%" stop-color="#0a0f21" />
+    </linearGradient>
+    <radialGradient id="blobA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#4338ca" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="blobB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="blobC" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.52" />
+      <stop offset="100%" stop-color="#047857" stop-opacity="0" />
+    </radialGradient>
+    <filter id="blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="34" />
+    </filter>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.5" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.5" />
+      <stop offset="40%" stop-color="#67e8f9" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="miniRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.1" />
     </linearGradient>
     <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.35" />
-      <stop offset="65%" stop-color="#06b6d4" stop-opacity="0.12" />
-      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.42" />
+      <stop offset="70%" stop-color="#6366f1" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
     </linearGradient>
     <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#818cf8" />
       <stop offset="55%" stop-color="#22d3ee" />
       <stop offset="100%" stop-color="#34d399" />
     </linearGradient>
+    <clipPath id="outer"><rect x="2" y="2" width="876" height="344" rx="22" /></clipPath>
     <style>
-      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
       @keyframes live { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
       .liveDot { animation: live 2s ease-in-out infinite; }
     </style>
   </defs>
 
-  <rect x="1.5" y="1.5" width="877" height="337" rx="16" fill="url(#bg)" stroke="#27272a" stroke-width="1.2" />
+  <g clip-path="url(#outer)">
+    <rect x="2" y="2" width="876" height="344" rx="22" fill="url(#bg)" />
+    <g filter="url(#blur)">
+      <ellipse cx="160" cy="85" rx="180" ry="95" fill="url(#blobA)">
+        <animate attributeName="cx" dur="12s" repeatCount="indefinite" values="140;240;140" />
+      </ellipse>
+      <ellipse cx="700" cy="120" rx="190" ry="100" fill="url(#blobB)">
+        <animate attributeName="cx" dur="14s" repeatCount="indefinite" values="720;610;720" />
+      </ellipse>
+      <ellipse cx="450" cy="290" rx="220" ry="90" fill="url(#blobC)">
+        <animate attributeName="cy" dur="11s" repeatCount="indefinite" values="295;240;295" />
+      </ellipse>
+    </g>
 
-  <!-- Bento Stats Row -->
-  <g transform="translate(36, 20)">
-    <rect x="0" y="0" width="192" height="56" rx="11" fill="#12141c" stroke="#27272a" />
-    <text x="16" y="21" class="mono" font-size="10" fill="#71717a">CONTRIBUTIONS (1Y)</text>
-    <text x="16" y="45" class="sans" font-size="20" font-weight="700" fill="#f4f4f5">${totalContribs}</text>
+    <!-- Frosted Liquid Glass Surface -->
+    <rect x="14" y="14" width="852" height="320" rx="18" fill="#090e1d" fill-opacity="0.54" stroke="url(#rim)" stroke-width="1.2" />
 
-    <rect x="205" y="0" width="192" height="56" rx="11" fill="#12141c" stroke="#27272a" />
-    <text x="221" y="21" class="mono" font-size="10" fill="#71717a">PUBLIC REPOS</text>
-    <text x="221" y="45" class="sans" font-size="20" font-weight="700" fill="#f4f4f5">${reposAll.length}</text>
+    <!-- Frosted KPI Cards -->
+    <g transform="translate(36, 26)">
+      <rect x="0" y="0" width="192" height="56" rx="13" fill="#ffffff" fill-opacity="0.06" stroke="url(#miniRim)" />
+      <text x="16" y="21" class="mono" font-size="10" fill="#cbd5e1">CONTRIBUTIONS (1Y)</text>
+      <text x="16" y="45" class="sans" font-size="20" font-weight="700" fill="#ffffff">${totalContribs}</text>
 
-    <rect x="410" y="0" width="192" height="56" rx="11" fill="#12141c" stroke="#27272a" />
-    <text x="426" y="21" class="mono" font-size="10" fill="#71717a">ACTIVE DAYS</text>
-    <text x="426" y="45" class="sans" font-size="20" font-weight="700" fill="#f4f4f5">${activeDays}</text>
+      <rect x="205" y="0" width="192" height="56" rx="13" fill="#ffffff" fill-opacity="0.06" stroke="url(#miniRim)" />
+      <text x="221" y="21" class="mono" font-size="10" fill="#cbd5e1">PUBLIC REPOS</text>
+      <text x="221" y="45" class="sans" font-size="20" font-weight="700" fill="#ffffff">${reposAll.length}</text>
 
-    <rect x="615" y="0" width="193" height="56" rx="11" fill="#12141c" stroke="#27272a" />
-    <text x="631" y="21" class="mono" font-size="10" fill="#71717a">STARS · TOP LANG</text>
-    <text x="631" y="45" class="sans" font-size="18" font-weight="700" fill="#22d3ee">${totalStars} ★ · ${escapeXml(topLangName)}</text>
+      <rect x="410" y="0" width="192" height="56" rx="13" fill="#ffffff" fill-opacity="0.06" stroke="url(#miniRim)" />
+      <text x="426" y="21" class="mono" font-size="10" fill="#cbd5e1">ACTIVE DAYS</text>
+      <text x="426" y="45" class="sans" font-size="20" font-weight="700" fill="#ffffff">${activeDays}</text>
+
+      <rect x="615" y="0" width="193" height="56" rx="13" fill="#ffffff" fill-opacity="0.06" stroke="url(#miniRim)" />
+      <text x="631" y="21" class="mono" font-size="10" fill="#cbd5e1">STARS · TOP LANG</text>
+      <text x="631" y="45" class="sans" font-size="18" font-weight="700" fill="#67e8f9">${totalStars} ★ · ${escapeXml(topLangName)}</text>
+    </g>
+
+    <!-- Smooth Liquid Momentum Curve -->
+    <text x="36" y="101" class="mono" font-size="10" fill="#94a3b8">52-WEEK ACTIVITY MOMENTUM</text>
+    <line x1="36" y1="170" x2="844" y2="170" stroke="#ffffff" stroke-opacity="0.12" />
+    <path d="${areaPath}" fill="url(#areaGrad)" />
+    <path d="${linePath}" fill="none" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round" filter="url(#glow)" />
+    <circle class="liveDot" cx="${lastPt.x}" cy="${lastPt.y}" r="4.5" fill="#34d399" filter="url(#glow)" />
+
+    <!-- Frosted Heatmap Cells -->
+    ${heatmapRects}
+
+    <!-- Language Bar & Footer -->
+    ${langBar}
+    ${langLegend}
+    <text x="844" y="324.5" text-anchor="end" class="mono" font-size="10" fill="#94a3b8">Synced ${nowUtc} UTC</text>
   </g>
-
-  <!-- Smooth Activity Curve -->
-  <text x="36" y="96" class="mono" font-size="10" fill="#71717a">52-WEEK MOMENTUM</text>
-  <line x1="36" y1="166" x2="844" y2="166" stroke="#27272a" />
-  <path d="${areaPath}" fill="url(#areaGrad)" />
-  <path d="${linePath}" fill="none" stroke="url(#lineGrad)" stroke-width="2.4" stroke-linecap="round" />
-  <circle class="liveDot" cx="${lastPt.x}" cy="${lastPt.y}" r="4" fill="#34d399" />
-
-  <!-- Heatmap -->
-  ${heatmapRects}
-
-  <!-- Language Bar & Footer -->
-  ${langBar}
-  ${langLegend}
-  <text x="844" y="319.5" text-anchor="end" class="mono" font-size="10" fill="#71717a">Synced ${nowUtc} UTC</text>
 </svg>
 `;
 

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 192" width="432" height="192" role="img" aria-label="Linux 6.18.67 GKI &amp; OrangeFox 14.1">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060913" />
+      <stop offset="100%" stop-color="#071817" />
+    </linearGradient>
+    <radialGradient id="blobA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#047857" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="blobB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+    </radialGradient>
+    <filter id="blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28" />
+    </filter>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52" />
+      <stop offset="45%" stop-color="#34d399" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="clip"><rect x="1.5" y="1.5" width="429" height="189" rx="20" /></clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect x="1.5" y="1.5" width="429" height="189" rx="20" fill="url(#bg)" />
+    <g filter="url(#blur)">
+      <ellipse cx="110" cy="145" rx="125" ry="70" fill="url(#blobA)">
+        <animate attributeName="cx" dur="10.5s" repeatCount="indefinite" values="100;180;100" />
+      </ellipse>
+      <ellipse cx="330" cy="40" rx="115" ry="70" fill="url(#blobB)">
+        <animate attributeName="cy" dur="9.5s" repeatCount="indefinite" values="35;85;35" />
+      </ellipse>
+    </g>
+    <rect x="10" y="10" width="412" height="172" rx="16" fill="#081318" fill-opacity="0.54" />
+    <path d="M 10 10 H 422 V 66 Q 216 94 10 60 Z" fill="url(#sheen)" />
+
+    <rect x="26" y="25" width="150" height="22" rx="11" fill="#ffffff" fill-opacity="0.09" stroke="#ffffff" stroke-opacity="0.22" />
+    <circle cx="38" cy="36" r="3.5" fill="#34d399" />
+    <text x="48" y="39.5" class="mono" font-size="10" fill="#d1fae5">LINUX &amp; RECOVERY</text>
+    <text x="398" y="40" text-anchor="end" class="sans" font-size="14" fill="#6ee7b7">↗</text>
+
+    <text x="26" y="75" class="sans" font-size="20" font-weight="700" fill="#ffffff">Linux 6.18.67 &amp; OrangeFox</text>
+    <text x="26" y="99" class="sans" font-size="12.5" fill="#cbd5e1">SM6225 GKI 6.18 / 7.3 forward-port (Full Clang LTO,</text>
+    <text x="26" y="117" class="sans" font-size="12.5" fill="#cbd5e1">13 techpacks, cross-ROM) &amp; OrangeFox 14.1 recovery.</text>
+
+    <g transform="translate(26, 138)">
+      <rect x="0" y="0" width="68" height="22" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18" />
+      <text x="34" y="14.5" text-anchor="middle" class="mono" font-size="10" fill="#f8fafc">C / C++</text>
+      <rect x="76" y="0" width="90" height="22" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18" />
+      <text x="121" y="14.5" text-anchor="middle" class="mono" font-size="10" fill="#f8fafc">Clang LTO</text>
+      <rect x="174" y="0" width="76" height="22" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18" />
+      <text x="212" y="14.5" text-anchor="middle" class="mono" font-size="10" fill="#f8fafc">SELinux</text>
+      <rect x="258" y="0" width="74" height="22" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18" />
+      <text x="295" y="14.5" text-anchor="middle" class="mono" font-size="10" fill="#f8fafc">fscrypt</text>
+    </g>
+    <rect x="10" y="10" width="412" height="172" rx="16" fill="none" stroke="url(#rim)" stroke-width="1.2" />
+  </g>
+</svg>

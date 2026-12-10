@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 192" width="432" height="192" role="img" aria-label="Victory RX 7900 XTX &amp; Graphics">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060813" />
+      <stop offset="100%" stop-color="#091521" />
+    </linearGradient>
+    <radialGradient id="blobA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="blobB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e879f9" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#7e22ce" stop-opacity="0" />
+    </radialGradient>
+    <filter id="blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="28" />
+    </filter>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52" />
+      <stop offset="45%" stop-color="#67e8f9" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="clip"><rect x="1.5" y="1.5" width="429" height="189" rx="20" /></clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect x="1.5" y="1.5" width="429" height="189" rx="20" fill="url(#bg)" />
+    <g filter="url(#blur)">
+      <ellipse cx="320" cy="45" rx="120" ry="70" fill="url(#blobA)">
+        <animate attributeName="cx" dur="10s" repeatCount="indefinite" values="330;260;330" />
+      </ellipse>
+      <ellipse cx="95" cy="145" rx="115" ry="70" fill="url(#blobB)">
+        <animate attributeName="cy" dur="12s" repeatCount="indefinite" values="150;100;150" />
+      </ellipse>
+    </g>
+    <rect x="10" y="10" width="412" height="172" rx="16" fill="#09111f" fill-opacity="0.54" />
+    <path d="M 10 10 H 422 V 66 Q 216 94 10 60 Z" fill="url(#sheen)" />
+
+    <rect x="26" y="25" width="150" height="22" rx="11" fill="#ffffff" fill-opacity="0.09" stroke="#ffffff" stroke-opacity="0.22" />
+    <circle cx="38" cy="36" r="3.5" fill="#22d3ee" />
+    <text x="48" y="39.5" class="mono" font-size="10" fill="#cffafe">GRAPHICS &amp; GPU</text>
+    <text x="398" y="40" text-anchor="end" class="sans" font-size="14" fill="#67e8f9">↗</text>
+
+    <text x="26" y="75" class="sans" font-size="20" font-weight="700" fill="#ffffff">Victory RDNA3 &amp; NEON</text>
+    <text x="26" y="99" class="sans" font-size="12.5" fill="#cbd5e1">RX 7900 XTX compatibility &amp; texture read-back tuning,</text>
+    <text x="26" y="117" class="sans" font-size="12.5" fill="#cbd5e1">plus ARM64 NEON 120Hz blitter (38.6 ms → 8.1 ms).</text>
+
+    <g transform="translate(26, 138)">
+      <rect x="0" y="0" width="66" height="22" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18" />
+      <text x="33" y="14.5" text-anchor="middle" class="mono" font-size="10" fill="#f8fafc">RDNA3</text>
+      <rect x="74" y="0" width="66" height="22" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18" />
+      <text x="107" y="14.5" text-anchor="middle" class="mono" font-size="10" fill="#f8fafc">NEON</text>
+      <rect x="148" y="0" width="78" height="22" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18" />
+      <text x="187" y="14.5" text-anchor="middle" class="mono" font-size="10" fill="#f8fafc">DRM/KMS</text>
+      <rect x="234" y="0" width="64" height="22" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18" />
+      <text x="266" y="14.5" text-anchor="middle" class="mono" font-size="10" fill="#f8fafc">120Hz</text>
+    </g>
+    <rect x="10" y="10" width="412" height="172" rx="16" fill="none" stroke="url(#rim)" stroke-width="1.2" />
+  </g>
+</svg>
