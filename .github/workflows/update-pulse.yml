@@ -1,0 +1,43 @@
+name: Update Pipeline Pulse
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "assets/pipeline-pulse.svg"
+
+permissions:
+  contents: write
+
+jobs:
+  update-pulse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate pipeline-pulse.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/generate-pipeline-pulse.mjs
+
+      - name: Commit updated SVG if changed
+        run: |
+          if git diff --quiet assets/pipeline-pulse.svg; then
+            echo "No telemetry changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/pipeline-pulse.svg
+          git commit -m "chore: refresh pipeline-pulse.svg"
+          git push
