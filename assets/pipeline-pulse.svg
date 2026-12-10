@@ -38,7 +38,7 @@
   <g transform="translate(42, 22)">
     <rect x="0" y="0" width="188" height="54" rx="9" fill="#06090e" stroke="#1e293b" />
     <text x="14" y="20" class="label">CONTRIBUTIONS (1Y)</text>
-    <text x="14" y="43" class="val">246</text>
+    <text x="14" y="43" class="val">247</text>
 
     <rect x="202" y="0" width="188" height="54" rx="9" fill="#06090e" stroke="#1e293b" />
     <text x="216" y="20" class="label">PUBLIC REPOSITORIES</text>
@@ -57,9 +57,9 @@
   <text x="42" y="96" class="label">52-WEEK ACTIVITY OSCILLOSCOPE</text>
   <line x1="42" y1="135" x2="838" y2="135" stroke="#162030" stroke-dasharray="3 4" />
   <line x1="42" y1="166" x2="838" y2="166" stroke="#1e293b" />
-  <path d="M 42 166 L 57.6 166 L 73.2 166 L 88.8 166 L 104.4 166 L 120 166 L 135.6 166 L 151.3 166 L 166.9 166 L 182.5 166 L 198.1 166 L 213.7 166 L 229.3 166 L 244.9 114 L 260.5 166 L 276.1 166 L 291.7 166 L 307.3 166 L 322.9 166 L 338.5 166 L 354.2 166 L 369.8 166 L 385.4 166 L 401 166 L 416.6 166 L 432.2 166 L 447.8 166 L 463.4 166 L 479 166 L 494.6 166 L 510.2 166 L 525.8 166 L 541.5 166 L 557.1 166 L 572.7 166 L 588.3 166 L 603.9 166 L 619.5 166 L 635.1 166 L 650.7 166 L 666.3 166 L 681.9 166 L 697.5 166 L 713.1 166 L 728.7 166 L 744.4 166 L 760 163.1 L 775.6 158.9 L 791.2 104 L 806.8 160.3 L 822.4 151 L 838 135.4 L 838 166 L 42 166 Z" fill="url(#waveArea)" />
-  <path d="M 42 166 L 57.6 166 L 73.2 166 L 88.8 166 L 104.4 166 L 120 166 L 135.6 166 L 151.3 166 L 166.9 166 L 182.5 166 L 198.1 166 L 213.7 166 L 229.3 166 L 244.9 114 L 260.5 166 L 276.1 166 L 291.7 166 L 307.3 166 L 322.9 166 L 338.5 166 L 354.2 166 L 369.8 166 L 385.4 166 L 401 166 L 416.6 166 L 432.2 166 L 447.8 166 L 463.4 166 L 479 166 L 494.6 166 L 510.2 166 L 525.8 166 L 541.5 166 L 557.1 166 L 572.7 166 L 588.3 166 L 603.9 166 L 619.5 166 L 635.1 166 L 650.7 166 L 666.3 166 L 681.9 166 L 697.5 166 L 713.1 166 L 728.7 166 L 744.4 166 L 760 163.1 L 775.6 158.9 L 791.2 104 L 806.8 160.3 L 822.4 151 L 838 135.4" fill="none" stroke="url(#waveStroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-  <circle class="live" cx="838" cy="135.4" r="4.5" fill="#34d399" filter="url(#pulseGlow)" />
+  <path d="M 42 166 L 57.6 166 L 73.2 166 L 88.8 166 L 104.4 166 L 120 166 L 135.6 166 L 151.3 166 L 166.9 166 L 182.5 166 L 198.1 166 L 213.7 166 L 229.3 166 L 244.9 114 L 260.5 166 L 276.1 166 L 291.7 166 L 307.3 166 L 322.9 166 L 338.5 166 L 354.2 166 L 369.8 166 L 385.4 166 L 401 166 L 416.6 166 L 432.2 166 L 447.8 166 L 463.4 166 L 479 166 L 494.6 166 L 510.2 166 L 525.8 166 L 541.5 166 L 557.1 166 L 572.7 166 L 588.3 166 L 603.9 166 L 619.5 166 L 635.1 166 L 650.7 166 L 666.3 166 L 681.9 166 L 697.5 166 L 713.1 166 L 728.7 166 L 744.4 166 L 760 163.1 L 775.6 158.9 L 791.2 104 L 806.8 160.3 L 822.4 151 L 838 134.6 L 838 166 L 42 166 Z" fill="url(#waveArea)" />
+  <path d="M 42 166 L 57.6 166 L 73.2 166 L 88.8 166 L 104.4 166 L 120 166 L 135.6 166 L 151.3 166 L 166.9 166 L 182.5 166 L 198.1 166 L 213.7 166 L 229.3 166 L 244.9 114 L 260.5 166 L 276.1 166 L 291.7 166 L 307.3 166 L 322.9 166 L 338.5 166 L 354.2 166 L 369.8 166 L 385.4 166 L 401 166 L 416.6 166 L 432.2 166 L 447.8 166 L 463.4 166 L 479 166 L 494.6 166 L 510.2 166 L 525.8 166 L 541.5 166 L 557.1 166 L 572.7 166 L 588.3 166 L 603.9 166 L 619.5 166 L 635.1 166 L 650.7 166 L 666.3 166 L 681.9 166 L 697.5 166 L 713.1 166 L 728.7 166 L 744.4 166 L 760 163.1 L 775.6 158.9 L 791.2 104 L 806.8 160.3 L 822.4 151 L 838 134.6" fill="none" stroke="url(#waveStroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle class="live" cx="838" cy="134.6" r="4.5" fill="#34d399" filter="url(#pulseGlow)" />
 
   <!-- Silicon die contribution matrix -->
   <rect x="42.0" y="182.0" width="10" height="10" rx="2.2" fill="#141b24" />
@@ -427,6 +427,6 @@
 
 
   <!-- Bottom language breakdown + timestamp -->
-  <circle cx="42" cy="296" r="4" fill="#555555" /><text x="51" y="300" class="mono" fill="#cbd5e1" font-size="11">C 29%</text><circle cx="108" cy="296" r="4" fill="#f59e0b" /><text x="117" y="300" class="mono" fill="#cbd5e1" font-size="11">ASL 29%</text><circle cx="188.4" cy="296" r="4" fill="#f1e05a" /><text x="197.4" y="300" class="mono" fill="#cbd5e1" font-size="11">JavaScript 14%</text><circle cx="319.20000000000005" cy="296" r="4" fill="#f34b7d" /><text x="328.20000000000005" y="300" class="mono" fill="#cbd5e1" font-size="11">C++ 14%</text><circle cx="399.6" cy="296" r="4" fill="#3572A5" /><text x="408.6" y="300" class="mono" fill="#cbd5e1" font-size="11">Python 14%</text>
+  <circle cx="42" cy="296" r="4" fill="#555555" /><text x="51" y="300" class="mono" fill="#cbd5e1" font-size="11">C 25%</text><circle cx="108" cy="296" r="4" fill="#f1e05a" /><text x="117" y="300" class="mono" fill="#cbd5e1" font-size="11">JavaScript 25%</text><circle cx="238.8" cy="296" r="4" fill="#f59e0b" /><text x="247.8" y="300" class="mono" fill="#cbd5e1" font-size="11">ASL 25%</text><circle cx="319.20000000000005" cy="296" r="4" fill="#f34b7d" /><text x="328.20000000000005" y="300" class="mono" fill="#cbd5e1" font-size="11">C++ 13%</text><circle cx="399.6" cy="296" r="4" fill="#3572A5" /><text x="408.6" y="300" class="mono" fill="#cbd5e1" font-size="11">Python 13%</text>
   <text x="838" y="300" text-anchor="end" class="mono" fill="#64748b" font-size="10.5">Updated 2026-12-10 UTC · GitHub Actions</text>
 </svg>
